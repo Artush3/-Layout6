@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+    --color-dark: #000;
+    --color-light: #FFF;
+    --color-accent: #75BF7A;
+    --color-light-darker: #F9F9F9;
+    --color-grey-darker: #8B8BA5;
+    --color-grey: #9E9DA2;
+    --color-grey-darker-alt: #ECECEC;
+}
+
+@layer base {
+    section {
+        padding-block: 4.375rem;
+    }
+
+    html {
+        background-color: var(--color-light-darker);
+    }
+
+    button {
+        padding: 0;
+        background-color: transparent;
+        border: none;
+
+        &:hover {
+            cursor: pointer;
+        }
+    }
+
+    body {
+        overflow-x: hidden;
+        font-family: "Gilroy", sans-serif;
+        font-weight: 500;
+        color: var(--color-grey);
+        font-size: clamp(1.125rem, 1.021rem + 0.463vi, 1.438rem);
+
+        &.isLock {
+            @apply overflow-hidden md:overflow-auto;
+        }
+    }
+
+    h1, .h1,
+    h2, .h2,
+    h3, .h3,
+    h4, .h4 {
+        color: var(--color-black);
+
+        & > span {
+            color: var(--color-accent);
+        }
+    }
+
+    h1, .h1,
+    h2, .h2,
+    h4, .h4 {
+        font-weight: 800;
+    }
+
+    h1, .h1 {
+        font-size: clamp(2.188rem, 1.667rem + 2.315vi, 3.75rem);
+    }
+
+    h2, .h2 {
+        text-align: center;
+        font-size: clamp(1.5rem, 1.042rem + 2.037vi, 2.875rem);
+    }
+
+    h3, .h3 {
+        font-weight: 600;
+        font-size: clamp(1.5rem, 1.292rem + 0.926vi, 2.125rem);
+    }
+
+    h4, .h4 {
+        font-size: 1.375rem;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+
+        &:hover {
+            color: var(--color-accent);
+        }
+    }
+
+    a,
+    button,
+    label,
+    input,
+    textarea,
+    select,
+    svg * {
+        transition-duration: .2s;
+    }
+
+    :focus-visible {
+        outline: 0.188rem dashed var(--color-accent);
+        outline-offset: 0.188rem;
+        transition-duration: 0s !important;
+    }
+}
+
+@layer utilities {
+    .container {
+        width: 100%;
+        max-width: calc(90rem + 1.25rem * 2);
+        margin-inline: auto;
+        padding-inline: 1.25rem;
+    }
+
+    .hide {
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    .show {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .visually-hidden {
+        position: absolute !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+        clip: rect(0 0 0 0) !important;
+        clip-path: inset(100%) !important;
+    }
+
+    .abs-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        translate: -50% -50%;
+    }
+
+    .abs-center-x {
+        position: absolute;
+        left: 50%;
+        translate: -50%;
+    }
+
+    .abs-center-y {
+        position: absolute;
+        top: 50%;
+        translate: 0 -50%;
+    }
+
+    .square-* {
+        width: --value(length);
+        height: --value(length);
+    }
+
+    .grid-* {
+        display: grid;
+        grid-template-columns: repeat(--value(integer), minmax(0, 1fr));
+    }
+
+    .hiddenMobile {
+        @apply md:hidden
+    }
+
+    .visibleMobile {
+        @apply hidden md:block
+    }
+}

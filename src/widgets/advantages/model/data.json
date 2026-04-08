@@ -1,0 +1,17 @@
+[
+    {
+        "title": "Flexible working hours",
+        "description": "You can decide when, and how much time you want to drive.",
+        "imageName": "time"
+    },
+    {
+        "title": "Earnings",
+        "description": "By driving with tere you can earn more.",
+        "imageName": "money"
+    },
+    {
+        "title": "Customer support 24/7",
+        "description": "Tere is a local service provider and we are proud to support you in your local language. We are proud to be at your service 24/7!",
+        "imageName": "support"
+    }
+]
